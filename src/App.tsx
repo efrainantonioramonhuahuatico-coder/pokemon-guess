@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {db,rpc} from './db';
 import Game from './Game';
+import Duel from './Duel';
 import {Pokedex,Ranking} from './Extra';
 
 const MODES={clasico:'Clásico',silueta:'Silueta',sombra:'Sombra',pistas:'Pistas',dificil:'Difícil'};
@@ -40,6 +41,7 @@ export default function App(){
       <label className="block font-extrabold">Tu nombre<input className="inp" maxLength={16} value={name} onChange={e=>setName(e.target.value)}/></label>
       <div className="flex gap-2 flex-wrap">{['⚡','🔥','💧','🌿','👻','🐉'].map(a=>
         <button key={a} aria-pressed={a===avatar} className={`text-2xl p-2 rounded-xl border-3 ${a===avatar?'border-[#e3350d]':'border-transparent'}`} onClick={()=>setAvatar(a)}>{a}</button>)}</div>
+      <button className="btn w-full !bg-[#e3350d] text-white text-xl" disabled={!uid} onClick={()=>{localStorage.setItem('name',name);setView('duel');}}>Adivina Quién: parejas al azar con chat y voz</button>
       <div className="grid grid-cols-2 gap-3">
         <select aria-label="Modo" className="inp" value={mode} onChange={e=>setMode(e.target.value)}>{Object.entries(MODES).map(([k,v])=><option key={k} value={k}>Modo {v}</option>)}</select>
         <select aria-label="Rondas" className="inp" value={rounds} onChange={e=>setRounds(+e.target.value)}>{[5,10,20].map(n=><option key={n} value={n}>{n} rondas</option>)}</select>
@@ -55,6 +57,7 @@ export default function App(){
       <div className="flex gap-3"><button className="btn" onClick={()=>setView('dex')}>Pokédex</button><button className="btn" onClick={()=>setView('rank')}>Clasificación</button></div>
     </div>}
     {view==='game'&&<Game code={code} uid={uid} exit={home}/>}
+    {view==='duel'&&<Duel uid={uid} name={name.trim()||'Entrenador'} exit={home}/>}
     {view==='dex'&&<Pokedex exit={home}/>}
     {view==='rank'&&<Ranking exit={home}/>}
     <p className="text-center text-xs text-white">Proyecto de fans, sin afiliación con Nintendo ni The Pokémon Company. Datos de PokéAPI.</p>
